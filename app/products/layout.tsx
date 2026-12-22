@@ -1,10 +1,9 @@
+import type { ProductsLayoutProps } from "@/types/product";
+
 export default function ProductsLayout({
   children,
   modal,
-}: {
-  children: React.ReactNode;
-  modal: React.ReactNode;
-}) {
+}: ProductsLayoutProps) {
   return (
     <>
       {children}

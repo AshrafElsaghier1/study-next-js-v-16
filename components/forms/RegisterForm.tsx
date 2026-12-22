@@ -2,7 +2,8 @@
 
 import { Form, Formik, useField, type FormikHelpers } from "formik";
 import { useState } from "react";
-import { registerSchema, type FormValues } from "@/lib/validation/register";
+import { registerSchema } from "@/lib/validation/register";
+import type { FormValues } from "@/types/forms";
 
 const initialValues: FormValues = {
   fullName: "",

@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
-import { formatPrice, type Product } from "@/app/data/products";
+import { formatPrice } from "@/lib/helpers";
+;
+import type { Product } from "@/types/product";
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",

@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatPrice } from "@/app/data/products";
 import { getProduct } from "@/lib/api";
+import { formatPrice } from "@/lib/helpers";
 
 export default async function ProductPage({
   params,
