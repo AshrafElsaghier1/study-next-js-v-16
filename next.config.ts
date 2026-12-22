@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   images: {
-    remotePatterns: [new URL("https://picsum.photos/**")],
+    remotePatterns: [new URL("https://cdn.dummyjson.com/product-images/**")],
   },
   cacheComponents: false,
   partialPrefetching: false,
