@@ -1,5 +1,7 @@
+import mongoose from "mongoose";
 import { NextResponse } from "next/server";
-import { products } from "@/app/data/products";
+import connectDB from "@/lib/db";
+import ProductModel from "@/lib/models/products";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -7,16 +9,35 @@ type RouteContext = {
 
 export async function GET(_request: Request, { params }: RouteContext) {
   const { id } = await params;
-
-  if (!/^\d+$/.test(id)) {
+  if (!mongoose.isValidObjectId(id)) {
     return NextResponse.json({ error: "Invalid product ID" }, { status: 400 });
   }
 
-  const product = products.find((p) => p.id === Number(id));
+  try {
+    await connectDB();
+    const product = await ProductModel.findById(id)
+      .select("title description price image")
+      .lean();
 
-  if (!product) {
-    return NextResponse.json({ error: "Product not found" }, { status: 404 });
+    if (!product) {
+      return NextResponse.json({ error: "Product not found" }, { status: 404 });
+    }
+
+    return NextResponse.json(
+      {
+        id: product._id.toString(),
+        title: product.title,
+        description: product.description,
+        price: product.price,
+        image: product.image,
+      },
+      { status: 200 },
+    );
+  } catch (error) {
+    console.error("Error fetching product:", error);
+    return NextResponse.json(
+      { message: "Internal Server Error" },
+      { status: 500 },
+    );
   }
-
-  return NextResponse.json(product, { status: 200 });
 }
