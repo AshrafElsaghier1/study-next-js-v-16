@@ -1,6 +1,7 @@
-import mongoose, { Schema, type InferSchemaType, type Model } from "mongoose";
+import mongoose, { Schema, type Model } from "mongoose";
+import type { UserRecord } from "@/types/user";
 
-const userSchema = new Schema(
+const userSchema = new Schema<UserRecord>(
   {
     fullName: { type: String, required: true, trim: true },
     email: {
@@ -19,10 +20,8 @@ const userSchema = new Schema(
   { timestamps: true },
 );
 
-export type User = InferSchemaType<typeof userSchema>;
-
-const UserModel: Model<User> =
-  (mongoose.models.User as Model<User>) ||
-  mongoose.model<User>("User", userSchema);
+const UserModel: Model<UserRecord> =
+  (mongoose.models.User as Model<UserRecord>) ||
+  mongoose.model<UserRecord>("User", userSchema);
 
 export default UserModel;

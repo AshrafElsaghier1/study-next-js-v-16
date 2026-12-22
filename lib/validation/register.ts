@@ -1,6 +1,7 @@
 import * as yup from "yup";
+import type { FormValues } from "@/types/forms";
 
-export const registerSchema = yup.object({
+export const registerSchema: yup.ObjectSchema<FormValues> = yup.object({
   fullName: yup
     .string()
     .trim()
@@ -23,5 +24,3 @@ export const registerSchema = yup.object({
     .required("Confirm your password.")
     .oneOf([yup.ref("password")], "Passwords must match."),
 });
-
-export type FormValues = yup.InferType<typeof registerSchema>;
