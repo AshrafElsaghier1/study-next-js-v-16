@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
 import { formatPrice } from "@/lib/helpers";
-;
 import type { Product } from "@/types/product";
 
 const FOCUSABLE_SELECTOR = [
@@ -180,7 +179,7 @@ export default function ProductModal({ product }: { product: Product }) {
     <div
       ref={backdropRef}
       onMouseDown={handleBackdropMouseDown}
-      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-slate-900/60 p-0 backdrop-blur-sm sm:items-center sm:p-6 dark:bg-black/75"
+      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-3 backdrop-blur-sm sm:p-6"
     >
       <div
         ref={dialogRef}
@@ -188,14 +187,13 @@ export default function ProductModal({ product }: { product: Product }) {
         aria-modal="true"
         aria-label={product.title}
         tabIndex={-1}
-        className="animate-sheet-up relative flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl ring-1 ring-black/5 outline-none sm:animate-pop-in sm:rounded-3xl dark:bg-slate-900 dark:ring-white/10"
+        className="animate-pop-in relative grid h-[90dvh] max-h-[760px] w-full max-w-5xl grid-rows-[0.9fr_1.1fr] overflow-hidden rounded-3xl bg-slate-950 text-white shadow-2xl ring-1 ring-white/15 outline-none [@media(max-height:500px)]:h-[96dvh] [@media(max-height:500px)]:grid-rows-[0.55fr_1.45fr] sm:grid-cols-[1.05fr_0.95fr] sm:grid-rows-1"
       >
-        {/* Close button stays fixed while content scrolls */}
         <button
           type="button"
           onClick={close}
           aria-label="إغلاق النافذة"
-          className="group absolute end-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-slate-700 shadow-md ring-1 ring-black/5 backdrop-blur-md transition duration-200 hover:scale-105 hover:bg-white hover:text-slate-900 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 dark:bg-slate-800/80 dark:text-slate-200 dark:ring-white/10 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:outline-white"
+          className="group absolute end-3 top-3 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-slate-950/60 text-white shadow-lg backdrop-blur-md transition duration-200 hover:scale-105 hover:bg-slate-950/85 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:end-5 sm:top-5"
         >
           <svg
             aria-hidden="true"
@@ -210,47 +208,61 @@ export default function ProductModal({ product }: { product: Product }) {
           </svg>
         </button>
 
-        <div className="flex-1 overflow-y-auto overscroll-contain">
-          {/* Drag-handle hint (mobile only) */}
+        <div className="group relative min-h-0 overflow-hidden bg-gradient-to-br from-fuchsia-700 via-violet-700 to-indigo-900">
+          <Image
+            src={product.image}
+            alt={product.title}
+            fill
+            priority
+            sizes="(max-width: 640px) 100vw, 55vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-2 z-10 flex justify-center sm:hidden"
-          >
-            <span className="h-1.5 w-10 rounded-full bg-white/80 shadow-sm" />
-          </div>
+            className="absolute inset-0 bg-gradient-to-t from-indigo-950/50 via-transparent to-fuchsia-950/15"
+          />
+        </div>
 
-          <div className="group relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-slate-100 dark:bg-slate-800">
-            <Image
-              src={product.image}
-              alt={product.title}
-              fill
-              priority
-              sizes="(max-width: 512px) 100vw, 512px"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            />
+        <div className="relative row-start-2 flex min-h-0 flex-col justify-center gap-2 overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 px-4 py-3 [@media(max-height:500px)]:gap-1 [@media(max-height:500px)]:px-3 [@media(max-height:500px)]:py-2 sm:row-start-auto sm:gap-3 sm:px-7 sm:py-5">
+          <div className="mx-auto flex w-full max-w-xl flex-col gap-2 sm:gap-3">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/25 to-transparent"
+              className="pointer-events-none absolute -end-24 -top-24 size-64 rounded-full bg-fuchsia-500/15 blur-3xl"
             />
-          </div>
-
-          <div className="flex flex-col gap-4 p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-            <div className="flex flex-col items-start gap-3">
-              <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-lg font-bold text-emerald-700 ring-1 ring-emerald-600/15 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20">
-                {formatPrice(product.price)}
+            <div className="relative flex flex-wrap items-center gap-2">
+              <span className="rounded-full border border-fuchsia-300/25 bg-fuchsia-400/10 px-3 py-1 text-xs font-bold tracking-wide text-fuchsia-200">
+                تفاصيل المنتج
               </span>
-              <h2 className="text-balance text-xl leading-snug font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
-                {product.title}
-              </h2>
+              {product.category && (
+                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-slate-200">
+                  {product.category}
+                </span>
+              )}
             </div>
 
-            <div className="my-1 h-px w-full bg-slate-200 dark:bg-slate-800" />
+            <div className="relative flex flex-col gap-2">
+              <h2 className="line-clamp-2 text-balance text-xl leading-tight font-black tracking-tight [@media(max-height:500px)]:line-clamp-1 [@media(max-height:500px)]:text-lg sm:text-3xl">
+                {product.title}
+              </h2>
+              <p className="line-clamp-2 text-xs leading-5 text-slate-300 [@media(max-height:500px)]:line-clamp-1 sm:text-sm sm:leading-6">
+                {product.description}
+              </p>
+            </div>
 
-            <div className="flex  gap-3 sm:flex-row sm:justify-start">
+            <div className="relative flex items-center justify-between gap-4 rounded-2xl border border-white/15 bg-white/[0.06] p-3 shadow-inner shadow-white/[0.03] sm:max-w-sm sm:p-4">
+              <span className="mb-1 block text-xs font-semibold tracking-wide text-slate-400">
+                السعر
+              </span>
+              <span className="text-xl font-black text-amber-300 sm:text-3xl">
+                {formatPrice(product.price)}
+              </span>
+            </div>
+
+            <div className="relative flex flex-row gap-3">
               <button
                 type="button"
                 onClick={close}
-                className="inline-flex items-center justify-center rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:outline-white"
+                className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-slate-950/50 px-4 py-2.5 text-sm font-bold text-white backdrop-blur-md transition hover:border-white/40 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:py-3"
               >
                 إغلاق
               </button>
@@ -259,9 +271,9 @@ export default function ProductModal({ product }: { product: Product }) {
               would be intercepted again and re-open the modal. */}
               <a
                 href={`/products/${product.id}`}
-                className="group/cta inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 transition hover:bg-slate-700 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:flex-none dark:bg-white dark:text-slate-900 dark:shadow-none dark:hover:bg-slate-200 dark:focus-visible:outline-white"
+                className="group/cta inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-amber-300 px-4 py-2.5 text-sm font-black text-slate-950 shadow-lg shadow-amber-950/20 transition hover:bg-amber-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 sm:flex-none sm:px-5 sm:py-3"
               >
-                افتح صفحة المنتج
+                عرض المنتج الكامل
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
