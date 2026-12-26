@@ -5,13 +5,13 @@ export default function NotFound() {
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-6 text-slate-100">
       <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-indigo-500/40 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-1/4 h-72 w-72 rounded-full bg-cyan-400/25 blur-[100px]" />
-      <div className="pointer-events-none absolute inset-0 opacity-[0.04] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:64px_64px]" />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] bg-size-[64px_64px]" />
 
       <div className="relative w-full max-w-lg text-center">
         <p className="text-xs font-medium uppercase tracking-[0.3em] text-indigo-300">
           Error 404
         </p>
-        <h1 className="mt-4 bg-gradient-to-b from-white to-slate-500 bg-clip-text text-8xl font-black tracking-tight text-transparent sm:text-9xl">
+        <h1 className="mt-4 bg-linear-to-b from-white to-slate-500 bg-clip-text text-8xl font-black tracking-tight text-transparent sm:text-9xl">
           404
         </h1>
         <h2 className="mt-4 text-2xl font-semibold tracking-tight">
