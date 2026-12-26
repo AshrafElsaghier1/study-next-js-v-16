@@ -40,6 +40,8 @@ export function LoginForm() {
           setFormError(data.message ?? "Email or password is incorrect.");
           return;
         }
+        window.dispatchEvent(new Event("auth-changed"));
+        router.refresh();
         router.push("/products");
       } catch {
         setFormError("Something went wrong. Please try again.");
