@@ -6,11 +6,8 @@ import { usePathname } from "next/navigation";
 export default function Navbar() {
   const pathname = usePathname();
 
-  if (pathname === "/about") {
-    return null;
-  }
-
-  const onProducts = pathname === "/products" || pathname.startsWith("/products/");
+  const onProducts =
+    pathname === "/products" || pathname.startsWith("/products/");
 
   return (
     <nav
@@ -36,6 +33,11 @@ export default function Navbar() {
             Products
           </Link>
         </li>
+        {pathname === "/about" && (
+          <li>
+            <Link href="/_foo">Foo</Link>
+          </li>
+        )}
       </ul>
     </nav>
   );
