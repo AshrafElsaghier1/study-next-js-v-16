@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import { NextResponse } from "next/server";
-import connectDB from "@/lib/db";
-import ProductModel from "@/lib/models/products";
+import connectDB from "@/_lib/db";
+import ProductModel from "@/_lib/models/products";
 
 type RouteContext = {
   params: Promise<{ id: string }>;

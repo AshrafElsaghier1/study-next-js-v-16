@@ -1,8 +1,8 @@
 // @ts-expect-error jsonwebtoken does not include TypeScript declarations
 import jwt from "jsonwebtoken";
 import { NextResponse } from "next/server";
-import connectDB from "@/lib/db";
-import ProductModel from "@/lib/models/products";
+import connectDB from "@/_lib/db";
+import ProductModel from "@/_lib/models/products";
 import { cookies } from "next/headers";
 
 export async function POST(req: Request) {

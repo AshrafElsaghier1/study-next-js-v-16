@@ -1,8 +1,8 @@
 import "server-only";
 import mongoose from "mongoose";
 import type { Product } from "@/types/product";
-import connectDB from "@/lib/db";
-import ProductModel from "@/lib/models/products";
+import connectDB from "@/_lib/db";
+import ProductModel from "@/_lib/models/products";
 
 export function sanitizeId(value: string): string {
   return value.replace(/^(\(\.{1,3}\))+/, "");

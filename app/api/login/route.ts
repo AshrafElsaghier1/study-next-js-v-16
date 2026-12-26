@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
-import connectDB from "@/lib/db";
-import UserModel from "@/lib/models/user";
+import connectDB from "@/_lib/db";
+import UserModel from "@/_lib/models/user";
 // @ts-expect-error jsonwebtoken does not include TypeScript declarations
 import jwt from "jsonwebtoken";
 

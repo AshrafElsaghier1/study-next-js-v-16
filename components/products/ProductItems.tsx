@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatPrice } from "@/lib/helpers";
-import { getProducts } from "@/lib/api";
+import { formatPrice } from "@/_lib/helpers";
+import { getProducts } from "@/_lib/api";
 
 const ProductItems = async () => {
   const products = await getProducts();

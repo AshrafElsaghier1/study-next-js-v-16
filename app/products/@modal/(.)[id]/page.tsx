@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getProduct } from "@/lib/api";
+import { getProduct } from "@/_lib/api";
 import ProductModal from "@/components/products/ProductModal";
 
 export default async function ProductModalPage({
