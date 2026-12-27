@@ -48,10 +48,6 @@ export default function Navbar() {
     }
   };
 
-  if (pathname === "/about") {
-    return null;
-  }
-
   const onProducts =
     pathname === "/products" || pathname.startsWith("/products/");
 
@@ -79,11 +75,15 @@ export default function Navbar() {
             Products
           </Link>
         </li>
-        {pathname === "/about" && (
-          <li>
-            <Link href="/_foo">Foo</Link>
-          </li>
-        )}
+        <li>
+          <Link href="/_foo">Foo</Link>
+        </li>
+        <li>
+          <Link href="/about">About</Link>
+        </li>
+        <li>
+          <Link href="/docs/nextjs/routing">docs</Link>
+        </li>
       </ul>
       {isAuthenticated ? (
         <button
